@@ -1,0 +1,19 @@
+{
+    "source_file": "09-167_OCU53FPY.svs",
+    "original_width": 33998,
+    "original_height": 30675,
+    "thumbnail_width": 4000,
+    "thumbnail_height": 3609,
+    "scale_x": 0.11765397964586152,
+    "scale_y": 0.11765281173594132,
+    "original_to_thumbnail": {
+        "x": "thumbnail_x = original_x * scale_x",
+        "y": "thumbnail_y = original_y * scale_y"
+    },
+    "thumbnail_to_original": {
+        "x": "original_x = thumbnail_x / scale_x",
+        "y": "original_y = thumbnail_y / scale_y"
+    },
+    "openslide_level": 0,
+    "openslide_level_downsample": 1.0
+}
