@@ -1,0 +1,8 @@
+This placeholder documents the expected OME-TIFF filename and is not an image.
+
+Expected example slide filename:
+DEMO-001_SLIDE01.ome.tif
+
+Replace this text file with a real tiled OME-TIFF pyramid before running the
+viewer. The full slide identifier must match deid_slide_name in the attention
+CSV, including the patient ID before the underscore and slide ID after it.

@@ -1,0 +1,2 @@
+patient_id,model_name,rank,attention_softmax,x,y,deid_slide_name
+DEMO-001,TITAN_model_A,1,0.90000000,1024,2048,DEMO-001_SLIDE01

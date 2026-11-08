@@ -1,0 +1,2 @@
+patient_id,age,gender,rec_label,RFS,thickness,ulceration,StageI,StageII,StageIII
+DEMO-001,60,1,0,5.2,1.1,0,1,0,0
