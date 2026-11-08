@@ -1,2 +1,5 @@
 *.svs
-*.tiff
+*.tif
+*.png
+*.csv
+*.pyc
