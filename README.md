@@ -13,13 +13,23 @@ analysis from H&E whole-slide images. It combines:
 Clicking a patient in the Interface 1 beeswarm opens Interface 2 with the
 patient, model, and matching OME-TIFF slide selected.
 
+## Architecture
+
+The application architecture and data flow are shown below:
+
+![Biomedical Analysis Dashboard architecture](./architecture_diagram.svg)
+
+The diagram shows the unified launcher, the two Dash interfaces, shared
+clinical/prediction/attention data, OME-TIFF tile serving, and the
+beeswarm-to-slide navigation flow.
+
 ## Repository layout
 
 ```text
 .
 ├── README.md
 ├── data/
-│   ├── interface1.py
+│   ├── interface1.py                 # Interface 1
 │   ├── main_frame.py                 # unified launcher and Interface 2
 │   ├── attention_scores/             # model attention CSV files
 │   ├── clinical_data/                # clinical and optional fold metadata
@@ -27,7 +37,6 @@ patient, model, and matching OME-TIFF slide selected.
 │   ├── ome_tiff/                     # OME-TIFF pyramid slides
 │   ├── Top2_patches/                 # optional top-two patch images
 │   └── top_5_models_config_eval/     # model configuration JSON
-└── interface_2/                      # original/reference Interface 2 files
 ```
 
 ## Requirements
@@ -62,16 +71,19 @@ structure:
 ```text
 data/
 ├── attention_scores/
-│   └── *_attention_scores.csv
+│   ├── *_attention_scores.csv
+│   └── example_attention_scores.example.csv.txt
 ├── clinical_data/
 │   ├── clinical_data.csv
+│   └── clinical_data.example.csv.txt
 │   ├── *fold*.csv                  # optional, used for CV summaries
 │   └── *image_metadata*.csv        # optional
 ├── combined_test/
-│   └── *_predictions.csv
+│   ├── *_predictions.csv
+│   └── example_model_predictions.example.csv.txt
 ├── ome_tiff/
 │   ├── <patient_id>_<slide_id>.ome.tif
-│   └── example_ome_tiff_file.txt  # non-functional filename placeholder
+│   └── example_ome_tiff_file.txt  # non-functional placeholder
 ├── Top2_patches/
 │   └── <encoder>_model <letter>/
 │       ├── <patient_id>_top1_patch.png
@@ -82,9 +94,11 @@ data/
 
 Small non-loaded example files are included in the attention, clinical,
 prediction, and OME-TIFF folders to show the expected file contents and
-naming. Files containing `.example.` are ignored by the application. The
-OME-TIFF folder contains a text placeholder rather than a fake image; replace
-it with a real tiled OME-TIFF pyramid for a working viewer.
+naming. The CSV examples use the `.example.` marker and are ignored by the
+application. Their `.txt` suffix makes it clear that they are documentation
+placeholders, not production input files. The OME-TIFF folder contains a text
+placeholder rather than a fake image; replace it with a real tiled OME-TIFF
+pyramid for a working viewer.
 
 ### Required file contents
 
@@ -135,9 +149,17 @@ the project specification. The dashboard reads those files as supplied.
 
 ## Running the application
 
-From the repository root:
+From the repository root, run the unified launcher:
 
 ```powershell
+py -3.10 "data\main_frame.py"
+```
+
+The launcher automatically finds the repository `data` directory. If the
+data is stored elsewhere, set `MELANOMA_DATA_DIR` before starting:
+
+```powershell
+$env:MELANOMA_DATA_DIR = "C:\path\to\data"
 py -3.10 "data\main_frame.py"
 ```
 
@@ -223,8 +245,8 @@ or attach it separately with the submission. The recording should demonstrate:
 - Panning and zooming the OME-TIFF viewer.
 - Switching between multiple slides for a patient.
 
-A ready-to-read narration and action script is available in
-[DEMO_SCRIPT.md](./DEMO_SCRIPT.md).
+Use the feature list in this README as the recording checklist. A separate
+demo script is not currently included in this repository.
 
 ## Troubleshooting
 

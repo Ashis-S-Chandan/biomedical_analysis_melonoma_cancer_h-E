@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Biomedical Analysis Dashboard Architecture</title>
+  <desc id="desc">Architecture diagram showing the unified launcher, Interface 1, Interface 2, shared data folders, browser clients, and the beeswarm navigation flow.</desc>
+  <defs>
+    <linearGradient id="header" x1="0" x2="1">
+      <stop offset="0" stop-color="#17324d"/>
+      <stop offset="1" stop-color="#235b73"/>
+    </linearGradient>
+    <linearGradient id="interface" x1="0" x2="1">
+      <stop offset="0" stop-color="#e7f5f2"/>
+      <stop offset="1" stop-color="#c9ebe5"/>
+    </linearGradient>
+    <linearGradient id="data" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset="1" stop-color="#ffe2a3"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#17324d" flood-opacity=".16"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#426277"/>
+    </marker>
+    <marker id="arrowAccent" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#d3653d"/>
+    </marker>
+    <style>
+      .title { font: 700 30px "Segoe UI", Arial, sans-serif; fill: #fff; }
+      .subtitle { font: 400 15px "Segoe UI", Arial, sans-serif; fill: #d7e8ee; }
+      .section { font: 700 18px "Segoe UI", Arial, sans-serif; fill: #17324d; }
+      .box-title { font: 700 19px "Segoe UI", Arial, sans-serif; fill: #17324d; }
+      .text { font: 400 15px "Segoe UI", Arial, sans-serif; fill: #294252; }
+      .small { font: 400 13px "Segoe UI", Arial, sans-serif; fill: #426277; }
+      .port { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #b64c2e; }
+      .edge { stroke: #426277; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .accent-edge { stroke: #d3653d; stroke-width: 3.5; fill: none; marker-end: url(#arrowAccent); }
+      .dashed { stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="900" fill="#f5f8fa"/>
+  <rect x="0" y="0" width="1400" height="118" fill="url(#header)"/>
+  <text x="60" y="52" class="title">Biomedical Analysis Dashboard</text>
+  <text x="60" y="84" class="subtitle">Unified Dash application for model comparison, patient risk analysis, and OME-TIFF attention visualization</text>
+
+  <text x="60" y="162" class="section">Application layer</text>
+
+  <rect x="60" y="185" width="300" height="150" rx="14" fill="#eaf0f5" stroke="#9db2c0" stroke-width="2" filter="url(#shadow)"/>
+  <text x="85" y="220" class="box-title">Unified launcher</text>
+  <text x="85" y="250" class="text">data/main_frame.py</text>
+  <text x="85" y="280" class="small">Starts both Dash applications</text>
+  <text x="85" y="303" class="small">Shares MELANOMA_DATA_DIR</text>
+  <text x="85" y="326" class="small">Checks ports 8050 and 8051</text>
+
+  <rect x="430" y="175" width="390" height="205" rx="14" fill="url(#interface)" stroke="#4aa89a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="460" y="213" class="box-title">Interface 1 - model and patient analysis</text>
+  <text x="460" y="244" class="port">http://127.0.0.1:8050</text>
+  <text x="460" y="276" class="text">data/interface1.py</text>
+  <text x="460" y="306" class="small">Model comparison and configurations</text>
+  <text x="460" y="329" class="small">Box-and-whisker test performance</text>
+  <text x="460" y="352" class="small">Confusion matrix, beeswarm, Kaplan-Meier</text>
+  <text x="460" y="375" class="small">Patient hover previews and click navigation</text>
+
+  <rect x="890" y="175" width="450" height="235" rx="14" fill="url(#interface)" stroke="#4aa89a" stroke-width="2" filter="url(#shadow)"/>
+  <text x="920" y="213" class="box-title">Interface 2 - OME-TIFF attention viewer</text>
+  <text x="920" y="244" class="port">http://127.0.0.1:8051</text>
+  <text x="920" y="276" class="text">Dash UI + Flask tile routes</text>
+  <text x="920" y="306" class="small">Patient, model, and slide selectors</text>
+  <text x="920" y="329" class="small">Attention overlay, range filter, opacity</text>
+  <text x="920" y="352" class="small">OpenSeadragon pan and pyramid zoom</text>
+  <text x="920" y="375" class="small">Viewport synchronization and patch focus</text>
+  <text x="920" y="398" class="small">Reads only visible tiled image regions</text>
+
+  <path d="M360 260 L430 260" class="edge"/>
+  <path d="M360 290 C560 290 650 150 890 260" class="edge"/>
+  <text x="372" y="248" class="small">loads</text>
+  <text x="660" y="194" class="small">starts in main process</text>
+
+  <text x="60" y="465" class="section">Shared project data</text>
+
+  <rect x="60" y="492" width="1280" height="220" rx="16" fill="#fffdf8" stroke="#e0c47b" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="88" y="525" width="260" height="142" rx="11" fill="url(#data)" stroke="#d3a84f" stroke-width="1.5"/>
+  <text x="112" y="558" class="box-title">attention_scores/</text>
+  <text x="112" y="588" class="small">Attention CSVs</text>
+  <text x="112" y="612" class="small">patient + model + slide</text>
+  <text x="112" y="636" class="small">rank, score, x, y</text>
+
+  <rect x="380" y="525" width="260" height="142" rx="11" fill="url(#data)" stroke="#d3a84f" stroke-width="1.5"/>
+  <text x="404" y="558" class="box-title">clinical_data/</text>
+  <text x="404" y="588" class="small">Clinical records</text>
+  <text x="404" y="612" class="small">fold metadata</text>
+  <text x="404" y="636" class="small">optional slide metadata</text>
+
+  <rect x="672" y="525" width="260" height="142" rx="11" fill="url(#data)" stroke="#d3a84f" stroke-width="1.5"/>
+  <text x="696" y="558" class="box-title">combined_test/</text>
+  <text x="696" y="588" class="small">Model predictions</text>
+  <text x="696" y="612" class="small">recurrence probabilities</text>
+  <text x="696" y="636" class="small">labels and fold scores</text>
+
+  <rect x="964" y="525" width="348" height="142" rx="11" fill="url(#data)" stroke="#d3a84f" stroke-width="1.5"/>
+  <text x="988" y="558" class="box-title">ome_tiff/</text>
+  <text x="988" y="588" class="small">Tiled OME-TIFF pyramids</text>
+  <text x="988" y="612" class="small">&lt;patient_id&gt;_&lt;slide_id&gt;.ome.tif</text>
+  <text x="988" y="636" class="small">Served as Deep Zoom tiles</text>
+
+  <path d="M555 380 L220 525" class="edge"/>
+  <path d="M555 380 L510 525" class="edge"/>
+  <path d="M650 380 L802 525" class="edge"/>
+  <path d="M1110 410 L1138 525" class="edge"/>
+  <path d="M725 380 L1030 525" class="edge"/>
+  <text x="205" y="440" class="small">reads</text>
+  <text x="1020" y="470" class="small">tiles</text>
+
+  <rect x="60" y="765" width="1280" height="80" rx="13" fill="#edf1f4" stroke="#b8c8d1" stroke-width="1.5"/>
+  <text x="88" y="797" class="box-title">Browser workflow</text>
+  <text x="88" y="823" class="small">Open Interface 1 -> click beeswarm patient -> open Interface 2 with patient_id, model, and full slide_id</text>
+  <path d="M820 278 C850 278 850 278 890 278" class="accent-edge"/>
+  <text x="748" y="267" class="port">patient click + slide_id</text>
+  <path d="M1115 410 L1115 765" class="edge dashed"/>
+  <path d="M620 380 L620 765" class="edge dashed"/>
+  <text x="1140" y="748" class="small">browser interaction</text>
+</svg>
