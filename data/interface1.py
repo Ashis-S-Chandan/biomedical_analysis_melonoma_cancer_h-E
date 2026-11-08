@@ -837,7 +837,7 @@ def fig_km(df):
         counts.append(f"{m.sum()} {name.split()[0].lower()}")
         fig.add_trace(go.Scatter(x=tt, y=s, mode="lines", name=name,
                                  line=dict(color=color, width=2.5, shape="hv", dash=dash),
-                                 hovertemplate="Predicted " + name.lower() + "<br>%{x:.1f} yrs: RFS %{y:.2f}<extra></extra>"))
+                                 hovertemplate="Predicted " + name.lower() + "<br>%{x:.1f} yrs: Survival probability %{y:.2f}<extra></extra>"))
     p = logrank_p(t, e, df["pred_label"].values) if df["pred_label"].nunique() == 2 else float("nan")
     fig.add_annotation(x=0.02, y=0.03, xref="paper", yref="paper", showarrow=False, xanchor="left", yanchor="bottom",
                        text="Log-rank " + ("p < 0.001" if p < 0.001 else f"p = {p:.3f}") +
@@ -846,7 +846,7 @@ def fig_km(df):
     base_layout(fig, showlegend=True, hovermode="x unified", legend=legend_below(),
                 margin=dict(l=8, r=12, t=12, b=44 + LEGEND_H))
     fig.update_xaxes(title_text="Years", range=[0, 10])
-    fig.update_yaxes(title_text="Recurrence-free survival", range=[0, 1.02])
+    fig.update_yaxes(title_text="Survival probability", range=[0, 1.02])
     return fig
 
 
