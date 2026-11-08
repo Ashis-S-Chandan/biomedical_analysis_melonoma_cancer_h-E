@@ -1,5 +1,6 @@
 *.svs
 *.tif
 *.png
+!architecture_diagram.png
 *.csv
 *.pyc

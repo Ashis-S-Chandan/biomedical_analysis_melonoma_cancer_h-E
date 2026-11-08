@@ -17,11 +17,15 @@ patient, model, and matching OME-TIFF slide selected.
 
 The application architecture and data flow are shown below:
 
-![Biomedical Analysis Dashboard architecture](./architecture_diagram.svg)
+![Biomedical Analysis Dashboard architecture](./architecture_diagram.png)
 
-The diagram shows the unified launcher, the two Dash interfaces, shared
-clinical/prediction/attention data, OME-TIFF tile serving, and the
-beeswarm-to-slide navigation flow.
+The diagram shows `main_frame.py` launching both Dash interfaces, the
+model/configuration and risk-analysis views in Interface 1, and the
+risk-vs-stage click-through to Interface 2's patient/model/slide URL router.
+The shared data folder provides clinical data, predictions, and attention
+scores to the analysis flow; Interface 1 also reads model configurations and
+top-two patch images for hover previews, while Interface 2 reads the
+OME-TIFF slides for zoomable crops.
 
 ## Repository layout
 
