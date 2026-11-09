@@ -6,6 +6,8 @@ This repository contains a unified human-in-the-loop Dashboard application for i
 
 The sample dataset used in the dashboard application is output from a CLAM-type (see https://github.com/mahmoodlab/clam) MIL model training. The dataset contains H&E WSI images and clinical data from 1,037 melanoma patients, cross-fold performance metrics (AUROC, AUPRC, F1), patient-level risk classification, and patch-level model attention scores from 3 pathology image encoders - CONCH, UNI, Prov-GigaPath.
 
+Due to size and confidentiality of the dataset, we provide data file templates in the repository for display of data architecture.
+
 ## Dashboard Interface Architecture
 
 The application architecture and data flow are shown below:
