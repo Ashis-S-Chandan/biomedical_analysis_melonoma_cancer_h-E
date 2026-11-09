@@ -1,7 +1,9 @@
-# Biomedical Analysis Dashboard
+# Interactive Exploration Dashboard for Pathology Whole-Slide Image Deep Learning Model
 
-This repository contains a unified Dash application for melanoma recurrence
-analysis from H&E whole-slide images. It combines:
+This repository contains a unified human-in-the-loop Dashboard application for interactive exploration and analysis of pathology Hematoxylin & Eosin (H&E) image based multiple instance learning model. The application interface enables the users (clinical data scientist & pathologist) to assess and investigate model performance, as well as model interpretability at H&E slide patch level. 
+
+**Background**
+
 
 1. **Interface 1** - model comparison, configuration comparison, test
    performance, confusion matrix, beeswarm patient-risk plot, and
