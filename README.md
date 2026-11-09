@@ -15,6 +15,7 @@ The application architecture and data flow are shown below:
 **Interface 1** - model comparison, configuration comparison, test
    performance, confusion matrix, beeswarm patient-risk plot, and
    Kaplan-Meier survival analysis.
+   
 **Interface 2** - an OME-TIFF whole-slide viewer with attention-score
    overlays, patient/model/slide selection, attention filtering, patch
    selection, opacity control, and synchronized zoom/pan.
