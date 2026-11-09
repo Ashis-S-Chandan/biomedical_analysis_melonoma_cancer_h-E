@@ -1,9 +1,16 @@
 # Interactive Exploration Dashboard for Pathology Whole-Slide Image Deep Learning Model
 
-This repository contains a unified human-in-the-loop Dashboard application for interactive exploration and analysis of pathology Hematoxylin & Eosin (H&E) image based multiple instance learning model. The application interface enables the users (clinical data scientist & pathologist) to assess and investigate model performance, as well as model interpretability at H&E slide patch level. 
+This repository contains a unified human-in-the-loop Dashboard application for interactive exploration and analysis of pathology Hematoxylin & Eosin (H&E) image based multiple instance learning (MIL) model. The application interface enables the users (clinical data scientist & pathologist) to assess and investigate model performance, as well as model interpretability at H&E slide patch level. 
 
-**Background**
+## Sample Dataset Description
 
+The sample dataset used in the dashboard application is output from a CLAM-type (see https://github.com/mahmoodlab/clam) MIL model training. The dataset contains cross-fold performance metrics (AUROC, AUPRC, F1), patient-level risk classification, and patch-level model attention scores from 3 pathology image encoders - CONCH, UNI, Prov-GigaPath.
+
+## Dashboard Interface Architecture
+
+The application architecture and data flow are shown below:
+
+![Biomedical Analysis Dashboard architecture](./architecture_diagram.png)
 
 1. **Interface 1** - model comparison, configuration comparison, test
    performance, confusion matrix, beeswarm patient-risk plot, and
@@ -14,12 +21,6 @@ This repository contains a unified human-in-the-loop Dashboard application for i
 
 Clicking a patient in the Interface 1 beeswarm opens Interface 2 with the
 patient, model, and matching OME-TIFF slide selected.
-
-## Architecture
-
-The application architecture and data flow are shown below:
-
-![Biomedical Analysis Dashboard architecture](./architecture_diagram.png)
 
 The diagram shows `main_frame.py` launching both Dash interfaces, the
 model/configuration and risk-analysis views in Interface 1, and the
