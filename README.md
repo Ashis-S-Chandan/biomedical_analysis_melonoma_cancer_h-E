@@ -1,10 +1,10 @@
-# Interactive Exploration Dashboard for Pathology Whole-Slide Image Deep Learning Model
+# Interactive Exploration Dashboard for Pathology Whole-Slide Image (WSI) Deep Learning Model
 
 This repository contains a unified human-in-the-loop Dashboard application for interactive exploration and analysis of pathology Hematoxylin & Eosin (H&E) image based multiple instance learning (MIL) model. The application interface enables the users (clinical data scientist & pathologist) to assess and investigate model performance, as well as model interpretability at H&E slide patch level. 
 
 ## Sample Dataset Description
 
-The sample dataset used in the dashboard application is output from a CLAM-type (see https://github.com/mahmoodlab/clam) MIL model training. The dataset contains cross-fold performance metrics (AUROC, AUPRC, F1), patient-level risk classification, and patch-level model attention scores from 3 pathology image encoders - CONCH, UNI, Prov-GigaPath.
+The sample dataset used in the dashboard application is output from a CLAM-type (see https://github.com/mahmoodlab/clam) MIL model training. The dataset contains H&E WSI images and clinical data from 1,037 melanoma patients, cross-fold performance metrics (AUROC, AUPRC, F1), patient-level risk classification, and patch-level model attention scores from 3 pathology image encoders - CONCH, UNI, Prov-GigaPath.
 
 ## Dashboard Interface Architecture
 
