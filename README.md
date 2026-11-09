@@ -12,10 +12,10 @@ The application architecture and data flow are shown below:
 
 ![Biomedical Analysis Dashboard architecture](./architecture_diagram.png)
 
-1. **Interface 1** - model comparison, configuration comparison, test
+**Interface 1** - model comparison, configuration comparison, test
    performance, confusion matrix, beeswarm patient-risk plot, and
    Kaplan-Meier survival analysis.
-2. **Interface 2** - an OME-TIFF whole-slide viewer with attention-score
+**Interface 2** - an OME-TIFF whole-slide viewer with attention-score
    overlays, patient/model/slide selection, attention filtering, patch
    selection, opacity control, and synchronized zoom/pan.
 
